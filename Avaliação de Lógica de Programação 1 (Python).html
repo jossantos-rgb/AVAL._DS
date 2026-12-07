@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avaliação de Lógica de Programação 1 (Python)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6fa;--card:#fff;--c2:#f0f3f9;--tx:#1b2740;--mu:#5d6b87;--navy:#1e3a5f;--ac:#1e3a5f;--acx:#fff;--bd:#d6dde9;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--rule:#fdecec;--rt:#8a2323}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1b2740;--c2:#111b30;--tx:#eef2fa;--mu:#9fb0cf;--navy:#8ec5ff;--ac:#8ec5ff;--acx:#0b1730;--bd:#33466b;--ok:#5fd08e;--bad:#ff8b82;--warn:#f4b860;--rule:#3a2023;--rt:#ffb4ac}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1b2740;--c2:#111b30;--tx:#eef2fa;--mu:#9fb0cf;--navy:#8ec5ff;--ac:#8ec5ff;--acx:#0b1730;--bd:#33466b;--ok:#5fd08e;--bad:#ff8b82;--warn:#f4b860;--rule:#3a2023;--rt:#ffb4ac}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;padding-bottom:48px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;justify-content:space-between;gap:8px;font-size:.85rem;font-weight:600}
+.badge{padding:4px 10px;border-radius:999px;font-weight:700;background:var(--c2);border:1px solid var(--bd);white-space:nowrap}
+.badge.warn{color:var(--bad);border-color:var(--bad)}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--navy);text-transform:uppercase}
+h1{font-size:1.5rem;margin:4px 0 6px;color:var(--navy)}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 14px}
+.rules{background:var(--rule);border-left:5px solid var(--bad);border-radius:8px;padding:14px 16px;margin:16px 0;color:var(--rt);font-size:.92rem}
+.rules h2{font-size:1rem;margin:0 0 6px;text-transform:uppercase}
+.rules ul{margin:0;padding-left:20px}
+.fl{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
+input[type=text],input[type=password],input[type=date],input[type=number],textarea{width:100%;background:var(--c2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:11px;font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+textarea{min-height:130px;resize:vertical}
+.f3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.f3{grid-template-columns:1fr}}
+.part{font-weight:700;color:var(--mu);margin:22px 0 10px}
+.qh{font-weight:700;color:var(--navy);margin-bottom:8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--c2);padding:1px 5px;border-radius:4px}
+pre{background:var(--c2);border:1px solid var(--bd);border-radius:8px;padding:10px;overflow:auto;margin:0 0 12px;font:.88rem/1.4 ui-monospace,Consolas,monospace}
+.opts{display:block}
+.op{display:flex;margin-bottom:10px;align-items:flex-start;background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:12px;cursor:pointer}
+.op:hover{border-color:var(--ac)}
+.op input{margin:5px 10px 0 0;flex:none;accent-color:var(--ac)}
+.op span{min-width:0;overflow-wrap:anywhere}
+.btn{width:100%;padding:14px 18px;border:none;border-radius:10px;font:700 1rem system-ui,sans-serif;cursor:pointer;background:var(--ac);color:var(--acx)}
+.btn.s{background:var(--c2);color:var(--tx);border:1px solid var(--bd)}
+.btn.d{background:var(--rule);color:var(--bad)}
+.btn:focus-visible,a:focus-visible,.op:focus-within{outline:3px solid var(--warn);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.hidden{display:none!important}
+a{color:var(--navy)}
+.ans{background:var(--c2);border:1px solid var(--bd);border-radius:8px;padding:10px;font-size:.9rem;white-space:pre-wrap;word-break:break-word;margin:6px 0 10px;max-height:220px;overflow:auto}
+.ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.fin{font-size:1.5rem;font-weight:800;color:var(--ok)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.qs span{margin:0 6px 6px 0;padding:3px 8px;border-radius:6px;border:1px solid var(--bd);font-size:.8rem;font-weight:700}
+.qs .k{color:var(--ok);border-color:var(--ok)}.qs .x{color:var(--bad);border-color:var(--bad)}
+#md{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+</style>
+</head>
+<body>
+<div class="top"><span id="tm">Tempo máximo: 2 horas</span><span id="ib" class="badge">Infrações: 0</span></div>
+<div class="wrap">
+
+<div id="start" class="card">
+  <div class="eyebrow">Curso Técnico em Desenvolvimento de Sistemas — 1º Ano</div>
+  <h1>Avaliação de Lógica de Programação 1 (Python)</h1>
+  <p class="sub">Conteúdos: loops <code>for</code> e <code>while</code>, aninhamento de estruturas de controle, arrays, listas e matrizes.</p>
+  <div class="f3">
+    <div><label class="fl" for="nome">Nome completo do(a) aluno(a)</label><input type="text" id="nome" placeholder="Digite seu nome..." autocomplete="off"></div>
+    <div><label class="fl" for="turma">Turma</label><input type="text" id="turma" value="1º Ano"></div>
+    <div><label class="fl" for="data">Data</label><input type="date" id="data"></div>
+  </div>
+  <div class="rules"><h2>Regras obrigatórias da avaliação</h2><ul>
+    <li><b>Tempo máximo de duração:</b> 2 horas (120 minutos). Ao zerar o tempo, a prova é enviada automaticamente.</li>
+    <li><b>Permanência na tela:</b> o aluno <b>não pode sair da tela do celular</b> (minimizar o navegador, trocar de aplicativo ou abrir outras abas) enquanto estiver respondendo. Cada saída é registrada como infração.</li>
+    <li><b>Estrutura:</b> 10 questões no total, sendo 8 de múltipla escolha (Questões 1 a 8) e 2 subjetivas (Questões 9 e 10).</li>
+    <li><b>Resultado:</b> as notas são vistas somente pelo professor.</li></ul></div>
+  <button class="btn" id="go">Iniciar Avaliação</button>
+  <p class="hidden"><a href="#" id="toProf">Área do professor</a></p>
+</div>
+
+<form id="exam" class="hidden"><div id="qs"></div><button type="submit" class="btn">Finalizar e enviar</button></form>
+
+<div id="done" class="card hidden">
+  <h1>Avaliação concluída</h1>
+  <p class="sub" id="sum"></p>
+  <p><b>Suas respostas foram registradas.</b> Envie agora o resultado ao professor pelo WhatsApp. A nota será divulgada somente pelo professor.</p>
+  <a class="btn" id="wa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#22c55e;color:#04210f">Enviar resultado ao professor pelo WhatsApp</a>
+  <p class="sub" style="margin-top:8px">Se o WhatsApp não abrir, procure o professor para registrar o envio.</p>
+</div>
+
+<div id="prof" class="hidden">
+  <div class="card" id="pauth"></div>
+  <div id="pmain" class="hidden">
+    <div class="card">
+      <h1>Painel do professor</h1>
+      <p class="sub">Cole o código recebido pelo WhatsApp (pode ser a mensagem inteira) ou importe o arquivo do aluno.</p>
+      <textarea id="paste" placeholder="Cole aqui o código do resultado (começa com AV1:)" style="min-height:70px"></textarea>
+      <div class="row"><button class="btn" id="addp">Adicionar resultado</button><button class="btn s" id="imp">Importar arquivo</button></div>
+      <input type="file" id="fi" accept=".txt,.json,text/plain,application/json" multiple hidden>
+    </div>
+    <div id="list"></div>
+    <div class="card"><div class="row" style="margin-top:0"><button class="btn s" id="csv">Exportar CSV</button><button class="btn d" id="clr">Limpar tudo</button><button class="btn s" id="out">Sair</button></div></div>
+  </div>
+</div>
+</div>
+
+<div id="md" class="hidden"><div class="card" style="max-width:380px;width:100%;margin:0"><p id="mt" style="margin-top:0"></p><div class="row"><button class="btn s" id="mn">Cancelar</button><button class="btn" id="my">OK</button></div></div></div>
+
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const fmt=n=>n.toFixed(2).replace(/0$/,'').replace(/\.0$/,'').replace('.',',');
+const N=8,PT_OBJ=7,PT_SUB=1.5,SEG=7200;           /* 8 objetivas = 7,0 pts · 2 subjetivas = 1,5 pts cada */
+const KEY=atob('QkNBQ0JDQkM=');                      /* gabarito Q1–Q8 */
+const OBJ=[
+{id:1,text:'Sobre o uso do loop `for` e do loop `while` em Python, assinale a alternativa correta:',o:{A:'O loop `for` é utilizado exclusivamente para matrizes bidimensionais, enquanto o `while` só funciona com números inteiros.',B:'O loop `for` é indicado para percorrer sequências ou repetir blocos um número definido de vezes, enquanto o `while` executa enquanto uma condição lógica for verdadeira, sendo ideal quando não se sabe previamente quantas iterações ocorrerão.',C:'O loop `while` avalia a condição apenas ao final de todas as repetições, nunca antes da primeira execução.',D:'O loop `for` não permite calcular fatorial nem percorrer caracteres de uma string.'}},
+/* Q2, Q3, Q4 e Q8 reconstruídas: confira com o original */
+{id:2,text:'No cálculo do fatorial de um número inteiro positivo `n` (por exemplo, `5! = 5 × 4 × 3 × 2 × 1 = 120`) utilizando loops em Python, como se chama o processo de multiplicar o resultado parcial a cada repetição, guardando-o em uma variável?',o:{A:'Concatenação, pois os números são unidos como texto.',B:'Ordenação, pois os números são reorganizados em ordem crescente.',C:'Acumulação: uma variável acumuladora (iniciada em 1) recebe o produto a cada iteração.',D:'Indexação, pois cada número é acessado por um índice de matriz.'}},
+{id:3,text:'Qual é a saída do código abaixo?',code:'for i in range(1, 4):\n    print(i)',o:{A:'Imprime 1, 2 e 3, cada número em uma linha.',B:'Imprime 1, 2, 3 e 4.',C:'Imprime 0, 1, 2 e 3.',D:'Imprime apenas o número 4.'}},
+{id:4,text:'Analise o código abaixo e assinale o que ele faz:',code:'contador = 0\nwhile contador < 3:\n    print(contador)\n    contador += 1',o:{A:'Imprime 1, 2 e 3.',B:'Imprime 0, 1, 2 e 3.',C:'Imprime 0, 1 e 2, e encerra quando `contador` chega a 3.',D:'Entra em loop infinito, pois a condição nunca muda.'}},
+{id:5,text:'O que caracteriza o aninhamento de estruturas de controle em Python?',o:{A:'Substituir todas as estruturas condicionais por listas unidimensionais.',B:'Colocar uma estrutura de controle (como `if`, `elif`, `else` ou um loop) dentro de outra, permitindo verificar múltiplas condições de forma sequencial e organizada.',C:'Executar dois programas Python diferentes ao mesmo tempo sem nenhuma condição lógica.',D:'Ordenar automaticamente os elementos de um array em ordem decrescente.'}},
+{id:6,text:'Em relação aos tipos de arrays estudados, qual estrutura é mais indicada para representar tabelas, planilhas ou tabuleiros de jogos organizados em linhas e colunas, onde cada elemento é acessado por dois índices?',o:{A:'Array unidimensional (vetor).',B:'Variável simples inteira.',C:'Array bidimensional (matriz).',D:'String simples sem índices.'}},
+{id:7,text:'Dada a lista `filmes = ["Interstellar", "Inception", "The Matrix", "Parasite"]` em Python, qual comando adiciona o filme `"Avatar"` especificamente na segunda posição (índice `1`) da lista, deslocando os demais elementos?',o:{A:'`filmes.append("Avatar")`',B:'`filmes.insert(1, "Avatar")`',C:'`filmes.pop(1, "Avatar")`',D:'`filmes.remove(1)`'}},
+{id:8,text:'Considere a matriz abaixo. Qual é o valor impresso?',code:'matriz = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(matriz[1][2])',o:{A:'2',B:'4',C:'6',D:'8'}}];
+/* Q9 e Q10: enunciados reconstruídos a partir do gabarito comentado */
+const SUB=[
+{id:9,text:'Explique como funciona o loop `while` em Python (quando a condição é avaliada e quando o loop termina) e dê exemplos práticos de uso.'},
+{id:10,text:'Explique como criar e manipular uma matriz 3×3 em Python (lista de listas): como preenchê-la com loops `for` aninhados, como modificar um elemento específico e como adicionar uma nova linha.'}];
+
+let mcb=null;
+function note(t){$('mt').textContent=t;$('mn').classList.add('hidden');mcb=null;$('md').classList.remove('hidden');$('my').focus()}
+function ask(t,cb){$('mt').textContent=t;$('mn').classList.remove('hidden');mcb=cb;$('md').classList.remove('hidden');$('my').focus()}
+$('my').onclick=()=>{$('md').classList.add('hidden');const f=mcb;mcb=null;if(f)f()};
+$('mn').onclick=()=>{$('md').classList.add('hidden');mcb=null};
+let DL=null;
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
+const baixar=(txt,nome)=>{
+  if(!DL)return note('O download não está disponível neste ambiente. Use “Copiar resultado”.');
+  DL.save({filename:nome,data:txt}).catch(e=>{if(e&&e.code!=='declined')note('Não foi possível salvar o arquivo.')});
+};
+const enc=j=>'AV1:'+btoa(unescape(encodeURIComponent(j)));
+(()=>{const d=new Date();$('data').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+
+/* ================= ALUNO ================= */
+let rem=SEG,ativo=false,inf=0,logs=[],lb=0,iv=null,code='';
+const hms=s=>[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');
+const used=()=>{const u=SEG-rem;return String(Math.floor(u/60)).padStart(2,'0')+':'+String(u%60).padStart(2,'0')};
+function montar(){
+  let h='<div class="part">Parte I — Questões de Múltipla Escolha (Questões 1 a 8)</div>';
+  OBJ.forEach(q=>{
+    h+='<div class="card"><div class="qh">Questão '+q.id+'.</div><div style="margin-bottom:12px">'+md(q.text)+'</div>'+(q.code?'<pre>'+esc(q.code)+'</pre>':'')+'<div class="opts">';
+    Object.keys(q.o).forEach(l=>{h+='<label class="op"><input type="radio" name="q'+q.id+'" value="'+l+'"><span><b>'+l+')</b> '+md(q.o[l])+'</span></label>'});
+    h+='</div></div>';
+  });
+  h+='<div class="part">Parte II — Questões Subjetivas (Questões 9 e 10)</div>';
+  SUB.forEach(s=>{h+='<div class="card"><div class="qh">Questão '+s.id+'.</div><div style="margin-bottom:12px">'+md(s.text)+'</div><textarea name="s'+s.id+'" maxlength="1000" placeholder="Digite sua resposta (máximo de 1000 caracteres)..."></textarea></div>'});
+  $('qs').innerHTML=h;
+}
+function infracao(m){
+  if(!ativo)return;const n=Date.now();if(n-lb<1200)return;lb=n;
+  inf++;logs.push(used()+' ('+m+')');
+  $('ib').textContent='Infrações: '+inf;$('ib').classList.add('warn');
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)infracao('saiu da aba/tela')});
+window.addEventListener('blur',()=>infracao('perdeu foco da tela'));
+window.addEventListener('beforeunload',e=>{if(ativo){e.preventDefault();e.returnValue=''}});
+$('go').onclick=()=>{
+  if(!$('nome').value.trim())return note('Digite seu nome completo antes de iniciar.');
+  montar();$('start').classList.add('hidden');$('exam').classList.remove('hidden');ativo=true;
+  $('tm').textContent='Tempo restante: '+hms(rem);
+  iv=setInterval(()=>{rem--;$('tm').textContent='Tempo restante: '+hms(Math.max(rem,0));if(rem<=0)finish()},1000);
+};
+$('exam').addEventListener('submit',e=>{
+  e.preventDefault();const fd=new FormData($('exam'));let n=0;
+  OBJ.forEach(q=>{if(!fd.get('q'+q.id))n++});SUB.forEach(s=>{if(!(fd.get('s'+s.id)||'').trim())n++});
+  ask(n?'Faltam '+n+' questão(ões) sem resposta. Finalizar mesmo assim?':'Finalizar e enviar a avaliação? Depois não será possível alterar as respostas.',finish);
+});
+function finish(){
+  if(!ativo)return;ativo=false;clearInterval(iv);
+  const fd=new FormData($('exam')),nome=$('nome').value.trim(),turma=$('turma').value.trim(),tempo=used();
+  const r=OBJ.map(q=>fd.get('q'+q.id)||'-').join('');
+  const base={a:nome,t:turma,d:$('data').value,r:r,inf:inf,det:logs.slice(-10),tp:tempo,ts:new Date().toISOString(),s9:(fd.get('s9')||'').trim(),s10:(fd.get('s10')||'').trim()};
+  code=enc(JSON.stringify(base));
+  $('exam').classList.add('hidden');$('done').classList.remove('hidden');
+  $('sum').textContent=nome+' • '+turma+' • Tempo usado: '+tempo;
+  let ac=0;for(let i=0;i<N;i++)if(r[i]===KEY[i])ac++;
+  const L=OBJ.map((q,i)=>'Q'+q.id+': '+(r[i]==='-'?'em branco':r[i])+(r[i]===KEY[i]?' ✅':' ❌ (gabarito: '+KEY[i]+')')).join('\n');
+  const msg='*AVALIAÇÃO – LÓGICA DE PROGRAMAÇÃO 1 (PYTHON)*\nAluno: '+nome+'\nTurma: '+turma+'\nData: '+base.d.split('-').reverse().join('/')+'\nTempo usado: '+tempo+'\n\n*OBJETIVAS*\nAcertos: '+ac+'/8\nErros: '+(8-ac)+'/8\nNota das objetivas: '+fmt(ac/N*PT_OBJ)+' / 7,0\n'+L+'\n\n*INFRAÇÕES:* '+inf+(logs.length?'\n'+logs.map(x=>'• '+x).join('\n'):'')+'\n\n*QUESTÃO 9 (subjetiva)*\n'+(base.s9||'(em branco)')+'\n\n*QUESTÃO 10 (subjetiva)*\n'+(base.s10||'(em branco)')+'\n\n_Subjetivas valem até 1,5 cada, a corrigir pelo professor._';
+  $('wa').href='https://wa.me/5586999466471?text='+encodeURIComponent(msg);
+  scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= PROFESSOR ================= */
+const SK='jp_aval_logica_python_v1';
+let T;try{T=JSON.parse(localStorage.getItem(SK))}catch(_){}
+T=T||{pw:null,res:[]};
+const sv=()=>{try{localStorage.setItem(SK,JSON.stringify(T))}catch(_){}};
+function cy(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16)}
+async function H(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){return'x'+cy(s)}}
+let falhas=0,bloq=0;
+$('toProf').onclick=e=>{e.preventDefault();$('start').classList.add('hidden');$('prof').classList.remove('hidden');auth()};
+function auth(){
+  $('pauth').classList.remove('hidden');$('pmain').classList.add('hidden');
+  $('pauth').innerHTML=(T.pw?'<h1>Área do professor</h1><label class="fl" for="pw">Senha</label>':'<h1>Criar senha do professor</h1><p class="sub">Defina uma senha (mínimo 6 caracteres). Ela protege as notas neste dispositivo.</p><label class="fl" for="pw">Nova senha</label>')+'<input type="password" id="pw" autocomplete="current-password"><div style="height:12px"></div><button class="btn" id="pok">Entrar</button><p class="sub" id="pm" style="color:var(--bad);margin-top:10px"></p><button class="btn s" id="pback">Voltar</button>';
+  $('pok').onclick=entrar;$('pw').onkeydown=e=>{if(e.key==='Enter')entrar()};
+  $('pback').onclick=()=>{$('prof').classList.add('hidden');$('start').classList.remove('hidden')};
+}
+async function entrar(){
+  const p=$('pw').value,m=$('pm');
+  if(Date.now()<bloq)return m.textContent='Aguarde '+Math.ceil((bloq-Date.now())/1000)+' s.';
+  if(!T.pw){if(p.length<6)return m.textContent='Use 6 ou mais caracteres.';T.pw=await H('prof:'+p);sv();abrir();return}
+  if(await H('prof:'+p)===T.pw){falhas=0;abrir()}else{if(++falhas>=5){bloq=Date.now()+30000;falhas=0}m.textContent='Senha incorreta.'}
+}
+function abrir(){$('pauth').classList.add('hidden');$('pmain').classList.remove('hidden');lista()}
+$('out').onclick=()=>{$('prof').classList.add('hidden');$('start').classList.remove('hidden')};
+function add(o){
+  if(!o||typeof o.a!=='string'||typeof o.r!=='string')return note('Conteúdo inválido: não parece um resultado desta avaliação.');
+  const rec={a:o.a.slice(0,120),t:String(o.t||'').slice(0,120),d:String(o.d||'').slice(0,10),r:o.r.slice(0,N),inf:Number(o.inf)||0,det:Array.isArray(o.det)?o.det.slice(-10).map(x=>String(x).slice(0,60)):[],tp:String(o.tp||'').slice(0,10),s9:String(o.s9||'').slice(0,1000),s10:String(o.s10||'').slice(0,1000),n9:null,n10:null};
+  const i=T.res.findIndex(x=>x.a===rec.a&&x.t===rec.t);
+  if(i>=0){ask('Já existe resultado de '+rec.a+'. Substituir (as notas das discursivas serão zeradas)?',()=>{T.res[i]=rec;sv();lista()});return}
+  T.res.push(rec);sv();lista();
+}
+function addRaw(t){try{t=String(t).trim();const m=t.match(/AV1:[A-Za-z0-9+\/=]+/);if(m)t=decodeURIComponent(escape(atob(m[0].slice(4))));add(JSON.parse(t))}catch(_){note('Não consegui ler esse código. Confira se ele está completo.')}}
+$('addp').onclick=()=>{const v=$('paste').value.trim();if(v){addRaw(v);$('paste').value=''}};
+$('imp').onclick=()=>$('fi').click();
+$('fi').onchange=e=>{Array.from(e.target.files).forEach(f=>{const r=new FileReader();r.onload=()=>addRaw(r.result);r.readAsText(f)});e.target.value=''};
+const acertos=r=>{let n=0;for(let i=0;i<N;i++)if(r[i]===KEY[i])n++;return n};
+const clamp=v=>{v=parseFloat(String(v).replace(',','.'));return isNaN(v)?null:Math.round(Math.min(PT_SUB,Math.max(0,v))*10)/10};
+function nota(i,k,v){T.res[i]['n'+k]=clamp(v);sv();lista()}
+function rem_(i){ask('Remover '+T.res[i].a+'?',()=>{T.res.splice(i,1);sv();lista()})}
+const final=x=>acertos(x.r)/N*PT_OBJ+(x.n9||0)+(x.n10||0);
+function lista(){
+  if(!T.res.length){$('list').innerHTML='<div class="card sub">Nenhum resultado adicionado ainda.</div>';return}
+  $('list').innerHTML=T.res.map((x,i)=>{
+    const ac=acertos(x.r),pend=x.n9===null||x.n10===null;
+    let qs='';for(let k=0;k<N;k++){const ok=x.r[k]===KEY[k];qs+='<span class="'+(ok?'k':'x')+'">Q'+(k+1)+': '+esc(x.r[k]||'-')+(ok?' ✓':' ✗ ('+KEY[k]+')')+'</span>'}
+    return '<div class="card"><div class="ph"><div><b>'+esc(x.a)+'</b><div class="sub" style="margin:0">'+esc(x.t)+(x.d?' • '+esc(x.d.split('-').reverse().join('/')):'')+' • Tempo usado: '+esc(x.tp)+'</div></div><span class="badge'+(x.inf?' warn':'')+'">Infrações: '+x.inf+'</span></div>'
+    +'<p style="margin:12px 0 0"><b>Objetivas:</b> '+ac+' acertos, '+(N-ac)+' erros = '+fmt(ac/N*PT_OBJ)+' / '+PT_OBJ+',0</p><div class="qs">'+qs+'</div>'
+    +(x.det.length?'<div class="sub">'+x.det.map(esc).join(' · ')+'</div>':'')
+    +'<div class="qh">Questão 9</div><div class="ans">'+esc(x.s9||'(em branco)')+'</div>'
+    +'<div class="qh">Questão 10</div><div class="ans">'+esc(x.s10||'(em branco)')+'</div>'
+    +'<div class="g2"><div><label class="fl">Nota Q9 (0 a 1,5)</label><input type="number" min="0" max="1.5" step="0.1" value="'+(x.n9===null?'':x.n9)+'" onchange="nota('+i+',9,this.value)"></div><div><label class="fl">Nota Q10 (0 a 1,5)</label><input type="number" min="0" max="1.5" step="0.1" value="'+(x.n10===null?'':x.n10)+'" onchange="nota('+i+',10,this.value)"></div></div>'
+    +'<div class="ph" style="margin-top:14px"><span>Nota final: <span class="fin">'+fmt(final(x))+'</span> / 10,0'+(pend?' <span class="badge warn">falta corrigir</span>':'')+'</span><button class="btn d" style="width:auto;padding:8px 14px" onclick="rem_('+i+')">Remover</button></div></div>';
+  }).join('');
+}
+$('csv').onclick=()=>{
+  let c='Aluno;Turma;Data;Acertos;Nota objetivas;Nota Q9;Nota Q10;Nota final;Infrações;Tempo usado\n';
+  T.res.forEach(x=>{const ac=acertos(x.r);c+=['"'+x.a.replace(/"/g,'""')+'"','"'+x.t.replace(/"/g,'""')+'"',x.d,ac,fmt(ac/N*PT_OBJ),x.n9===null?'':fmt(x.n9),x.n10===null?'':fmt(x.n10),fmt(final(x)),x.inf,x.tp].join(';')+'\n'});
+  baixar('\uFEFF'+c,'notas_logica_python.csv');
+};
+$('clr').onclick=()=>ask('Apagar TODOS os resultados deste dispositivo?',()=>{T.res=[];sv();lista()});
+</script>
+</body>
+</html>
