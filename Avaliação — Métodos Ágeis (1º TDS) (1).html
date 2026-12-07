@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avaliação — Métodos Ágeis (1º TDS)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0f172a;--card:#1e293b;--c2:#0b1220;--tx:#f8fafc;--mu:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--bd:#334155}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;padding-bottom:48px}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(15,23,42,.95);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
+.badge{padding:4px 10px;border-radius:999px;font-weight:700;background:rgba(56,189,248,.15);color:var(--ac);border:1px solid rgba(56,189,248,.35);white-space:nowrap}
+.badge.warn{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.45)}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+h1{font-size:1.3rem;margin:0 0 6px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 14px}
+.fl{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=password],input[type=number],textarea{width:100%;background:var(--c2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:12px;font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--ac)}
+textarea{min-height:110px;resize:vertical}
+.qh{font-weight:700;color:var(--ac);font-size:.9rem;margin-bottom:6px}
+.qt{margin-bottom:12px}
+.qi{width:100%;max-height:240px;object-fit:contain;background:#fff;border-radius:10px;padding:8px;margin-bottom:12px;display:block}
+.opts{display:flex;flex-direction:column;gap:10px}
+.op{display:flex;gap:10px;align-items:flex-start;background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:12px;cursor:pointer}
+.op:hover{border-color:var(--ac)}
+.op input{margin-top:4px;transform:scale(1.15);accent-color:var(--ac)}
+.btn{width:100%;padding:14px 18px;border:none;border-radius:12px;font:700 1rem system-ui,sans-serif;cursor:pointer;background:var(--ac);color:#061220}
+.btn.s{background:var(--c2);color:var(--tx);border:1px solid var(--bd)}
+.btn.d{background:rgba(239,68,68,.16);color:#fca5a5}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.alert{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);color:#fde68a;padding:12px;border-radius:10px;font-size:.88rem;margin-top:10px}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.st{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.st small{display:block;font-size:.78rem;color:var(--mu)}
+.st b{font-size:1.25rem}
+#qr{background:#fff;padding:16px;border-radius:12px;display:flex;justify-content:center;margin:16px auto;max-width:290px}
+a{color:var(--ac)}
+.ans{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:.88rem;white-space:pre-wrap;word-break:break-word;margin:6px 0 10px;max-height:200px;overflow:auto}
+.ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.fin{font-size:1.5rem;font-weight:800;color:var(--ok)}
+video{width:100%;border-radius:10px;margin-top:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+</style>
+</head>
+<body>
+<div class="top"><span id="tm">Tempo: 00:00</span><span id="ib" class="badge">Infrações: 0</span></div>
+<div class="wrap">
+
+<div id="start" class="card">
+  <h1>Avaliação: Métodos Ágeis (1º Ano TDS)</h1>
+  <p class="sub">10 questões objetivas (até 7,0) + 2 discursivas (até 1,5 cada). Ao finalizar, o resultado será enviado ao professor pelo WhatsApp.</p>
+  <label class="fl" for="nome">Nome completo do aluno</label>
+  <input type="text" id="nome" placeholder="Ex.: Maria Eduarda Maceno de Oliveira" autocomplete="off">
+  <div style="height:12px"></div>
+  <label class="fl" for="turma">Turma</label>
+  <input type="text" id="turma" value="1º Ano - Desenvolvimento de Sistemas">
+  <div class="alert"><b>Atenção:</b> não saia da tela, não minimize o navegador e não abra outros aplicativos. Cada saída é contada como infração.</div>
+  <div style="height:16px"></div>
+  <button class="btn" id="go">Iniciar Avaliação</button>
+  <p style="text-align:center;margin:16px 0 0;font-size:.85rem"><a href="#" id="toProf">Área do professor</a></p>
+</div>
+
+<form id="exam" class="hidden"><div id="qs"></div><button type="submit" class="btn">Finalizar e Gerar QR Code</button></form>
+
+<div id="res" class="card hidden">
+  <h1>Avaliação Finalizada</h1>
+  <p class="sub" id="sum"></p>
+  <p class="sub"><b>Avaliação concluída.</b> Suas respostas foram registradas. Envie agora o resultado ao professor pelo WhatsApp.</p>
+      <a class="btn" id="wa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#22c55e;color:#04210f">Enviar resultado ao professor pelo WhatsApp</a>
+  <p class="sub" style="margin-top:8px">Se o WhatsApp não abrir, use “Copiar resultado” e envie para (86) 99946-6471.</p>
+  <div class="row"><button class="btn s" id="dl">Baixar arquivo para o painel</button><button class="btn s" id="cp">Copiar resultado</button></div>
+</div>
+
+<div id="prof" class="hidden">
+  <div class="card" id="pauth"></div>
+  <div id="pmain" class="hidden">
+    <div class="card">
+      <h1>Painel do professor</h1>
+      <p class="sub">Adicione cada resultado colando o código ou importando o arquivo do aluno.</p>
+      <textarea id="paste" placeholder="Cole aqui o código do resultado (começa com AV1:)" style="min-height:70px"></textarea>
+      <div class="row"><button class="btn" id="addp">Adicionar resultado</button><button class="btn s" id="imp">Importar arquivo</button></div>
+      <input type="file" id="fi" accept=".txt,.json,text/plain,application/json" multiple hidden>
+    </div>
+    <div id="list"></div>
+    <div class="card"><div class="row" style="margin-top:0"><button class="btn s" id="csv">Exportar CSV</button><button class="btn d" id="clr">Limpar tudo</button><button class="btn s" id="out">Sair</button></div></div>
+  </div>
+</div>
+</div>
+
+<div id="md" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px"><div class="card" style="max-width:380px;width:100%;margin:0"><p id="mt" style="margin-top:0"></p><div class="row"><button class="btn s" id="mn">Cancelar</button><button class="btn" id="my">OK</button></div></div></div>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OBJ=[
+{id:1,img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Lean_8_wastes.svg/512px-Lean_8_wastes.svg.png",alt:"Diagrama dos 8 desperdícios",text:"No contexto do Lean Software Development e da eliminação de desperdícios em projetos de software, qual prática ajuda diretamente a reduzir retrabalho e erros que consomem tempo e recursos?",o:{A:"Adotar documentação extensa e rígida antes de qualquer codificação.",B:"Implementar revisão de código, testes contínuos/automatizados e detecção precoce de falhas.",C:"Dividir o mesmo desenvolvedor em várias tarefas paralelas sem foco único.",D:"Postergar qualquer validação com o cliente até a entrega final completa."},a:"B"},
+{id:2,text:"Entre os sete princípios fundamentais do Lean Software Development, qual princípio consiste em adiar decisões críticas o máximo possível para manter as opções em aberto até obter mais informações relevantes e reduzir riscos de escolhas prematuras?",o:{A:"Entrega Rápida",B:"Decisão Tardia",C:"Otimização do Todo",D:"Amplificação do Aprendizado"},a:"B"},
+{id:3,img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Agile_team_meeting.jpg/640px-Agile_team_meeting.jpg",alt:"Equipe em reunião colaborativa e feedback",text:"Sobre o ciclo de feedback e a aprendizagem contínua no desenvolvimento Lean/Ágil, é correto afirmar que:",o:{A:"Sessões de retrospectiva ao fim de fases/projetos permitem revisar o que funcionou bem, identificar melhorias e extrair lições para projetos futuros.",B:"O feedback deve ser coletado apenas ao término do projeto, evitando opiniões de usuários finais durante o processo.",C:"Erros identificados durante o desenvolvimento devem ser ocultados para não gerar debates na equipe.",D:"Métricas e feedback substituem a necessidade de comunicação com stakeholders."},a:"A"},
+{id:4,text:"No Lean Software Development, a Otimização do Todo significa:",o:{A:"Focar apenas no desempenho isolado de um único programador sem considerar o fluxo geral.",B:"Maximizar a eficiência de todo o sistema interconectado, evitando gargalos e soluções locais que criem problemas em outras áreas.",C:"Eliminar qualquer etapa de planejamento e arquitetura para priorizar apenas velocidade bruta.",D:"Impedir que diferentes áreas do projeto compartilhem informações durante as iterações."},a:"B"},
+{id:5,img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/UML_Sequence_diagram_example.svg/512px-UML_Sequence_diagram_example.svg.png",alt:"Exemplo de diagrama de sequência UML",text:"No contexto da integração da UML com métodos ágeis, como os diagramas devem ser utilizados?",o:{A:"Como artefatos pesados e imutáveis criados integralmente antes do início do primeiro sprint.",B:"De forma pragmática, iterativa e incremental, focando no que traz clareza e valor sem virar burocracia excessiva.",C:"Substituindo completamente a comunicação face a face e as revisões entre a equipe.",D:"Apenas em projetos sem mudanças de requisitos, já que diagramas não podem ser atualizados em ambientes ágeis."},a:"B"},
+{id:6,text:"Qual tipo de diagrama UML é especialmente útil durante os sprints ágeis para mapear como os objetos interagem ao longo do tempo e como novas funcionalidades se comunicam com o sistema existente?",o:{A:"Diagrama de Sequência",B:"Diagrama de Gantt",C:"Diagrama de Ishikawa",D:"Diagrama de Venn"},a:"A"},
+{id:7,img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Kanban_board_example.jpg/640px-Kanban_board_example.jpg",alt:"Quadro visual de acompanhamento e colaboração",text:"Na Modelagem Ágil (AM), qual é o significado de manter uma documentação 'justa e suficiente'?",o:{A:"Produzir documentos extensos para cada detalhe mínimo do código antes de testar.",B:"Criar apenas os modelos e documentos que agregam valor real e são úteis para a equipe e stakeholders, evitando excesso de burocracia.",C:"Nunca registrar decisões técnicas ou arquiteturais, mesmo quando necessárias para manutenção e escalabilidade.",D:"Restringir o acesso aos modelos apenas ao gerente do projeto."},a:"B"},
+{id:8,text:"Na Modelagem Ágil, a prática de Informação de Única Fonte contribui para a eficiência porque:",o:{A:"Duplica os mesmos requisitos em vários arquivos independentes para aumentar o número de versões.",B:"Centraliza a informação em um único local, reduzindo confusões, inconsistências e facilitando o controle de versões e atualizações.",C:"Exige que cada desenvolvedor mantenha regras de negócio diferentes em seu computador.",D:"Elimina a necessidade de atualizar modelos quando ocorrem mudanças relevantes."},a:"B"},
+{id:9,text:"Sobre as práticas da Modelagem Ágil, Propriedade Coletiva e Exibir os Modelos Publicamente têm, respectivamente, os seguintes papéis:",o:{A:"Impedir alterações por outros membros da equipe; esconder diagramas até a entrega final.",B:"Permitir que membros da equipe contribuam e modifiquem modelos reduzindo gargalos; manter transparência tornando modelos visíveis para equipe e partes interessadas.",C:"Substituir testes automatizados; proibir o uso de quadros brancos e cartões.",D:"Adiar indefinidamente qualquer revisão; priorizar burocracia sobre software funcional."},a:"B"},
+{id:10,text:"Em relação às vantagens e desafios do Desenvolvimento Lean de Software, qual alternativa apresenta uma relação coerente entre prática e desafio mencionado nos materiais?",o:{A:"A entrega rápida dispensa qualquer infraestrutura técnica e não exige feedback contínuo.",B:"A decisão tardia aumenta a flexibilidade, mas pode gerar incertezas se não for bem gerida com informações e feedback.",C:"O empoderamento das equipes reduz a autonomia e aumenta a dependência de supervisão constante.",D:"A simplicidade na modelagem sempre impede a manutenção e o entendimento do sistema."},a:"B"}];
+const SUB=[
+{id:11,text:"Explique como o empoderamento das equipes e a comunicação aberta (incluindo práticas como retrospectivas e colaboração) contribuem para a adaptação rápida a mudanças e para a redução de desperdícios no desenvolvimento Lean/Ágil."},
+{id:12,text:"Cite e explique duas práticas da Modelagem Ágil (ex.: Modelar em Pequenos Incrementos, Modelagem em Pares, Usar as Ferramentas Mais Simples, Aplicar Padrões de Modelagem de Forma Gradual ou Atualizar Apenas Quando Necessário) e mostre como elas ajudam a equilibrar agilidade e qualidade no projeto."}];
+const KEY=OBJ.map(q=>q.a).join('');
+const fmt=n=>n.toFixed(1).replace('.',',');
+let mcb=null;
+function note(t){$('mt').textContent=t;$('mn').classList.add('hidden');mcb=null;$('md').classList.remove('hidden');$('my').focus()}
+function ask(t,cb){$('mt').textContent=t;$('mn').classList.remove('hidden');mcb=cb;$('md').classList.remove('hidden');$('my').focus()}
+$('my').onclick=()=>{$('md').classList.add('hidden');const f=mcb;mcb=null;if(f)f()};
+$('mn').onclick=()=>{$('md').classList.add('hidden');mcb=null};
+let DL=null;
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
+const baixar=(txt,nome)=>{
+  if(!DL)return note('O download não está disponível neste ambiente. Use "Copiar resultado" ou abra o arquivo HTML original.');
+  DL.save({filename:nome,data:txt}).catch(e=>{if(e&&e.code!=='declined')note('Não foi possível salvar o arquivo.')});
+};
+
+/* ================= ALUNO ================= */
+let ativo=false,inf=0,logs=[],seg=0,iv=null,lb=0,fullJson='',msgTxt='';
+function montar(){
+  let h='';
+  OBJ.forEach(q=>{
+    h+='<div class="card"><div class="qh">QUESTÃO '+String(q.id).padStart(2,'0')+' • MÚLTIPLA ESCOLHA</div><div class="qt">'+esc(q.text)+'</div>';
+    if(q.img)h+='<img class="qi" src="'+q.img+'" alt="'+esc(q.alt)+'" loading="lazy" onerror="this.remove()">';
+    h+='<div class="opts">';
+    Object.keys(q.o).forEach(l=>{h+='<label class="op"><input type="radio" name="q'+q.id+'" value="'+l+'" required><span><b>'+l+')</b> '+esc(q.o[l])+'</span></label>'});
+    h+='</div></div>';
+  });
+  SUB.forEach(s=>{h+='<div class="card"><div class="qh">QUESTÃO '+s.id+' • SUBJETIVA</div><div class="qt">'+esc(s.text)+'</div><textarea name="s'+s.id+'" placeholder="Digite sua resposta aqui..." required></textarea></div>'});
+  $('qs').innerHTML=h;
+}
+function infracao(m){
+  if(!ativo)return;const n=Date.now();if(n-lb<1200)return;lb=n;
+  inf++;logs.push($('tm').textContent.replace('Tempo: ','')+' ('+m+')');
+  $('ib').textContent='Infrações: '+inf;$('ib').classList.add('warn');
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)infracao('saiu da aba/tela')});
+window.addEventListener('blur',()=>infracao('perdeu foco da tela'));
+window.addEventListener('beforeunload',e=>{if(ativo){e.preventDefault();e.returnValue=''}});
+$('go').onclick=()=>{
+  if(!$('nome').value.trim())return note('Digite seu nome completo antes de iniciar.');
+  montar();$('start').classList.add('hidden');$('exam').classList.remove('hidden');ativo=true;
+  iv=setInterval(()=>{seg++;$('tm').textContent='Tempo: '+String(Math.floor(seg/60)).padStart(2,'0')+':'+String(seg%60).padStart(2,'0')},1000);
+};
+const enc=j=>'AV1:'+btoa(unescape(encodeURIComponent(j)));
+const cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+$('exam').addEventListener('submit',e=>{
+  e.preventDefault();ativo=false;clearInterval(iv);
+  const fd=new FormData($('exam'));
+  const r=OBJ.map(q=>fd.get('q'+q.id)||'-').join('');
+  let ac=0;for(let i=0;i<10;i++)if(r[i]===KEY[i])ac++;
+  const no=ac/10*7,tempo=$('tm').textContent.replace('Tempo: ','');
+  const nome=$('nome').value.trim(),turma=$('turma').value.trim();
+  const base={a:nome,t:turma,inf:inf,det:logs.slice(-5),r:r,tp:tempo,ts:new Date().toISOString()};
+  const s11=(fd.get('s11')||'').trim(),s12=(fd.get('s12')||'').trim();
+  fullJson=enc(JSON.stringify(Object.assign({},base,{s11:s11,s12:s12})));
+  $('exam').classList.add('hidden');$('res').classList.remove('hidden');
+  $('sum').textContent=nome+' • '+turma+' • Tempo: '+tempo;
+  const L=OBJ.map((qq,i)=>'Q'+qq.id+': '+(r[i]==='-'?'em branco':r[i])+(r[i]===KEY[i]?' ✅':' ❌ (gabarito: '+KEY[i]+')')).join('\n');
+  const wm='*AVALIAÇÃO – MÉTODOS ÁGEIS (1º TDS)*\nAluno: '+nome+'\nTurma: '+turma+'\nTempo: '+tempo+'\n\n*OBJETIVAS*\nAcertos: '+ac+'/10\nErros: '+(10-ac)+'/10\nNota das objetivas: '+fmt(no)+' / 7,0\n'+L+'\n\n*INFRAÇÕES:* '+inf+(logs.length?'\n'+logs.map(x=>'• '+x).join('\n'):'')+'\n\n*QUESTÃO 11 (subjetiva)*\n'+s11+'\n\n*QUESTÃO 12 (subjetiva)*\n'+s12+'\n\n_Discursivas valem até 1,5 cada, a corrigir pelo professor._';
+  msgTxt=wm;
+  $('wa').href='https://wa.me/5586999466471?text='+encodeURIComponent(wm);
+  scrollTo({top:0,behavior:'smooth'});
+});
+$('dl').onclick=()=>baixar(fullJson,'resultado_'+$('nome').value.trim().replace(/\s+/g,'_')+'.txt');
+$('cp').onclick=()=>{try{navigator.clipboard.writeText(msgTxt).then(()=>note('Resultado copiado.'),()=>note('Não foi possível copiar. Use o arquivo.'))}catch(_){note('Não foi possível copiar. Use o arquivo.')}};
+
+/* ================= PROFESSOR ================= */
+const SK='jp_avaliacao_ageis_v1';
+let T;try{T=JSON.parse(localStorage.getItem(SK))}catch(_){}
+T=T||{pw:null,res:[]};
+const sv=()=>{try{localStorage.setItem(SK,JSON.stringify(T))}catch(_){}};
+function cy(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16)}
+async function H(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){return'x'+cy(s)}}
+let falhas=0,bloq=0,stream=null;
+$('toProf').onclick=e=>{e.preventDefault();$('start').classList.add('hidden');$('prof').classList.remove('hidden');auth()};
+function auth(){
+  $('pauth').classList.remove('hidden');$('pmain').classList.add('hidden');
+  $('pauth').innerHTML=(T.pw?'<h1>Área do professor</h1><label class="fl" for="pw">Senha</label>':'<h1>Criar senha do professor</h1><p class="sub">Defina uma senha (mínimo 6 caracteres). Ela protege as notas neste dispositivo.</p><label class="fl" for="pw">Nova senha</label>')+'<input type="password" id="pw" autocomplete="current-password"><div style="height:12px"></div><button class="btn" id="pok">Entrar</button><p class="sub" id="pm" style="color:#fca5a5;margin-top:10px"></p><button class="btn s" id="pback">Voltar</button>';
+  $('pok').onclick=entrar;$('pw').onkeydown=e=>{if(e.key==='Enter')entrar()};
+  $('pback').onclick=()=>{$('prof').classList.add('hidden');$('start').classList.remove('hidden')};
+}
+async function entrar(){
+  const p=$('pw').value,m=$('pm');
+  if(Date.now()<bloq)return m.textContent='Aguarde '+Math.ceil((bloq-Date.now())/1000)+' s.';
+  if(!T.pw){if(p.length<6)return m.textContent='Use 6 ou mais caracteres.';T.pw=await H('prof:'+p);sv();abrir();return}
+  if(await H('prof:'+p)===T.pw){falhas=0;abrir()}else{if(++falhas>=5){bloq=Date.now()+30000;falhas=0}m.textContent='Senha incorreta.'}
+}
+function abrir(){$('pauth').classList.add('hidden');$('pmain').classList.remove('hidden');lista()}
+$('out').onclick=()=>{$('prof').classList.add('hidden');$('start').classList.remove('hidden')};
+
+function add(o){
+  if(!o||typeof o.a!=='string'||typeof o.r!=='string')return note('Conteúdo inválido: não parece um resultado desta avaliação.');
+  const rec={a:o.a.slice(0,120),t:String(o.t||'').slice(0,120),r:o.r.slice(0,10),inf:Number(o.inf)||0,det:Array.isArray(o.det)?o.det.slice(-10).map(x=>String(x).slice(0,60)):[],tp:String(o.tp||'').slice(0,10),ts:String(o.ts||'').slice(0,30),s11:String(o.s11||'').slice(0,4000),s12:String(o.s12||'').slice(0,4000),tr:o.tr?1:0,n11:null,n12:null};
+  const i=T.res.findIndex(x=>x.a===rec.a&&x.t===rec.t);
+  if(i>=0){ask('Já existe resultado de '+rec.a+'. Substituir (as notas das discursivas serão zeradas)?',()=>{T.res[i]=rec;sv();lista()});return}
+  T.res.push(rec);sv();lista();
+}
+function addRaw(t){try{t=String(t).trim();const m=t.match(/AV1:[A-Za-z0-9+\/=]+/);if(m)t=decodeURIComponent(escape(atob(m[0].slice(4))));add(JSON.parse(t))}catch(_){note('Não consegui ler esse código. Confira se ele está completo.')}}
+$('addp').onclick=()=>{const v=$('paste').value.trim();if(v){addRaw(v);$('paste').value=''}};
+$('imp').onclick=()=>$('fi').click();
+$('fi').onchange=e=>{Array.from(e.target.files).forEach(f=>{const r=new FileReader();r.onload=()=>addRaw(r.result);r.readAsText(f)});e.target.value=''};
+const acertos=r=>{let n=0;for(let i=0;i<10;i++)if(r[i]===KEY[i])n++;return n};
+const clamp=v=>{v=parseFloat(String(v).replace(',','.'));return isNaN(v)?null:Math.round(Math.min(1.5,Math.max(0,v))*10)/10};
+function nota(i,k,v){T.res[i]['n'+k]=clamp(v);sv();lista()}
+function rem(i){ask('Remover '+T.res[i].a+'?',()=>{T.res.splice(i,1);sv();lista()})}
+function final(x){return acertos(x.r)/10*7+(x.n11||0)+(x.n12||0)}
+function lista(){
+  if(!T.res.length){$('list').innerHTML='<div class="card sub">Nenhum resultado adicionado ainda.</div>';return}
+  $('list').innerHTML=T.res.map((x,i)=>{
+    const ac=acertos(x.r),pend=x.n11===null||x.n12===null;
+    return '<div class="card"><div class="ph"><div><b>'+esc(x.a)+'</b><div class="sub" style="margin:0">'+esc(x.t)+' • '+esc(x.tp)+'</div></div><span class="badge'+(x.inf?' warn':'')+'">Infrações: '+x.inf+'</span></div>'
+    +'<div class="grid"><div class="st"><small>Objetivas</small><b>'+ac+'/10 = '+fmt(ac/10*7)+'</b></div><div class="st"><small>Respostas</small><b style="font-size:.95rem;letter-spacing:2px">'+esc(x.r)+'</b></div></div>'
+    +(x.det.length?'<div class="sub">'+x.det.map(esc).join(' · ')+'</div>':'')
+    +'<div class="qh">QUESTÃO 11</div><div class="ans">'+esc(x.s11)+'</div>'
+    +'<div class="qh">QUESTÃO 12</div><div class="ans">'+esc(x.s12)+'</div>'
+    +(x.tr?'<div class="alert" style="margin:0 0 10px">Texto resumido no QR. Importe o arquivo completo do aluno para ver tudo.</div>':'')
+    +'<div class="g2"><div><label class="fl">Nota Q11 (0 a 1,5)</label><input type="number" min="0" max="1.5" step="0.1" value="'+(x.n11===null?'':x.n11)+'" onchange="nota('+i+',11,this.value)"></div><div><label class="fl">Nota Q12 (0 a 1,5)</label><input type="number" min="0" max="1.5" step="0.1" value="'+(x.n12===null?'':x.n12)+'" onchange="nota('+i+',12,this.value)"></div></div>'
+    +'<div class="ph" style="margin-top:14px"><span>Nota final: <span class="fin">'+fmt(final(x))+'</span> / 10,0'+(pend?' <span class="badge warn">falta corrigir</span>':'')+'</span><button class="btn d" style="width:auto;padding:8px 14px" onclick="rem('+i+')">Remover</button></div></div>';
+  }).join('');
+}
+$('csv').onclick=()=>{
+  let c='Aluno;Turma;Acertos;Nota objetivas;Nota Q11;Nota Q12;Nota final;Infrações;Tempo\n';
+  T.res.forEach(x=>{const ac=acertos(x.r);c+=['"'+x.a.replace(/"/g,'""')+'"','"'+x.t.replace(/"/g,'""')+'"',ac,fmt(ac/10*7),x.n11===null?'':fmt(x.n11),x.n12===null?'':fmt(x.n12),fmt(final(x)),x.inf,x.tp].join(';')+'\n'});
+  baixar('\uFEFF'+c,'notas_metodos_ageis.csv');
+};
+$('clr').onclick=()=>ask('Apagar TODOS os resultados deste dispositivo?',()=>{T.res=[];sv();lista()});
+</script>
+</body>
+</html>
